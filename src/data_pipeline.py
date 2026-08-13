@@ -11,9 +11,13 @@ documentation of the cleaning logic (mirrors notebooks/02_cleaning_and_merge.ipy
 """
 
 import logging
+import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from src import config
 
