@@ -6,6 +6,10 @@ An end-to-end descriptive analytics project built on the [Smart Meters in London
 
 ![Dashboard Screenshot](reports/figures/dashboard_screenshot.png)
 
+![Dashboard Screenshot](reports/figures/dashboard_screenshot_2.png)
+
+![Dashboard Screenshot](reports/figures/dashboard_screenshot_3.png)
+
 ---
 
 ## Dataset
