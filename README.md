@@ -124,4 +124,4 @@ Data originally published by UK Power Networks (Low Carbon London project), refa
 
 ## Author
 
-Built by [Your Name] — Data Analytics, MERALCO. Portfolio project applying utility-sector analytics skills (load profiling, segmentation, time-series methods) to a public dataset.
+Built by Juan Miguel Bunagan — Data Analyst, MERALCO. Portfolio project applying utility-sector analytics skills (load profiling, segmentation, time-series methods) to a public dataset.
