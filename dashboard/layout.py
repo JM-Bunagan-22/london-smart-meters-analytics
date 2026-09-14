@@ -3,24 +3,15 @@ Defines the page layout: header, global filter bar, KPI row, and tabbed
 chart sections. Chart figures are built in callbacks.py / dashboard/components/.
 """
 
-import pandas as pd
 from dash import dcc, html
 import dash_bootstrap_components as dbc
 
-from src import config
-
-
-def _safe_read_parquet(path):
-    """Return an empty DataFrame instead of crashing if the pipeline hasn't run yet."""
-    try:
-        return pd.read_parquet(path)
-    except FileNotFoundError:
-        return pd.DataFrame()
+from dashboard.data_loader import load_daily_summary, load_household_metadata
 
 
 def _get_filter_options():
-    households = _safe_read_parquet(config.HOUSEHOLD_METADATA_FILE)
-    daily = _safe_read_parquet(config.DAILY_SUMMARY_FILE)
+    households = load_household_metadata()
+    daily = load_daily_summary()
 
     acorn_options = (
         sorted(households["Acorn_grouped"].dropna().unique().tolist())
@@ -129,6 +120,7 @@ def build_layout():
                     dbc.Tab(label="Weekday / Holiday Pattern", tab_id="tab-pattern"),
                     dbc.Tab(label="Segment Comparison", tab_id="tab-segments"),
                     dbc.Tab(label="Weather Correlation", tab_id="tab-weather"),
+                    dbc.Tab(label="Consumption Heatmap", tab_id="tab-heatmap"),
                 ],
                 id="tabs",
                 active_tab="tab-trend",
