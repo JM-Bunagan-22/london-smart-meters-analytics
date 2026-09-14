@@ -12,6 +12,7 @@ matching the "Smart meters in London" dataset's daily-level export:
     uk_bank_holidays.csv
 """
 
+import os
 from pathlib import Path
 
 # --- Directories -------------------------------------------------------
@@ -49,5 +50,7 @@ WEEKDAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturd
 TEMPERATURE_COLUMN = "temperatureHigh"
 
 # Dashboard defaults
-DEFAULT_PORT = 8050
-DEFAULT_DEBUG = True
+# Debug mode enables Dash's interactive debugger/reloader - keep it on for local
+# development but off in any deployed environment (set DASH_DEBUG=false).
+DEFAULT_PORT = int(os.environ.get("DASH_PORT", 8050))
+DEFAULT_DEBUG = os.environ.get("DASH_DEBUG", "true").strip().lower() not in ("false", "0", "no")

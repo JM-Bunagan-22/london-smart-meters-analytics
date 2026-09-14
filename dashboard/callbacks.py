@@ -4,23 +4,17 @@ KPI row and the active chart. Everything reads from the single merged
 data/processed/daily_summary.parquet table.
 """
 
-import pandas as pd
 from dash import Input, Output, dcc
 from dash.exceptions import PreventUpdate
 
-from src import config, aggregations as agg
+from src import aggregations as agg
+from dashboard.data_loader import load_daily_summary
 from dashboard.components.kpi_cards import compute_kpis
 from dashboard.components.trend_chart import build_trend_figure
 from dashboard.components.pattern_chart import build_pattern_figure
 from dashboard.components.segment_comparison import build_segment_figure
 from dashboard.components.weather_correlation import build_weather_figure
-
-
-def _safe_read_parquet(path):
-    try:
-        return pd.read_parquet(path)
-    except FileNotFoundError:
-        return pd.DataFrame()
+from dashboard.components.heatmap_chart import build_heatmap_figure
 
 
 def _apply_filters(df, acorn_groups, tariffs, start_date, end_date):
@@ -45,7 +39,7 @@ def register_callbacks(app):
         Input("filter-date-range", "end_date"),
     )
     def update_kpis(acorn_groups, tariffs, start_date, end_date):
-        daily = _safe_read_parquet(config.DAILY_SUMMARY_FILE)
+        daily = load_daily_summary()
         daily = _apply_filters(daily, acorn_groups, tariffs, start_date, end_date)
         return compute_kpis(daily)
 
@@ -58,7 +52,7 @@ def register_callbacks(app):
         Input("filter-date-range", "end_date"),
     )
     def render_tab(active_tab, acorn_groups, tariffs, start_date, end_date):
-        daily = _safe_read_parquet(config.DAILY_SUMMARY_FILE)
+        daily = load_daily_summary()
         daily = _apply_filters(daily, acorn_groups, tariffs, start_date, end_date)
 
         if active_tab == "tab-trend":
@@ -69,5 +63,7 @@ def register_callbacks(app):
             return dcc.Graph(figure=build_segment_figure(daily))
         elif active_tab == "tab-weather":
             return dcc.Graph(figure=build_weather_figure(daily))
+        elif active_tab == "tab-heatmap":
+            return dcc.Graph(figure=build_heatmap_figure(daily))
 
         raise PreventUpdate

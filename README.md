@@ -61,6 +61,7 @@ london-smart-meters-analytics/
 - **Day-of-week / holiday pattern** — average consumption by weekday, weekend, and UK bank holidays
 - **Segment comparison** — consumption distribution across ACORN groups and tariff types
 - **Weather correlation** — daily consumption vs. daily temperature
+- **Consumption heatmap** — week-of-year x day-of-week intensity map
 - **Global filters** — date range, ACORN group, tariff type
 
 ---
